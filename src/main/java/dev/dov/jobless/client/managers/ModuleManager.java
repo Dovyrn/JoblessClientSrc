@@ -4,7 +4,6 @@ import dev.dov.jobless.client.modules.api.BaseModule;
 import dev.dov.jobless.client.modules.api.Category;
 import dev.dov.jobless.client.modules.impl.combat.KillAura;
 import dev.dov.jobless.client.modules.impl.combat.MaceSwap;
-import dev.dov.jobless.client.modules.impl.misc.Wander;
 import dev.dov.jobless.client.modules.impl.movement.MovementModule;
 import dev.dov.jobless.client.modules.impl.visual.ClickGui;
 import dev.dov.jobless.client.modules.impl.visual.Crosshair;
