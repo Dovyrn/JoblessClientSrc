@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "jobless",
+  "version": "${version}",
+  "name": "Jobless Client",
+  "description": "",
+  "authors": [],
+  "contact": {},
+  "license": "All-Rights-Reserved",
+  "icon": "assets/jobless/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "main": [
+      "dev.dov.jobless.client.Client"
+    ]
+  },
+  "mixins": [
+    "jobless.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric": "*",
+    "minecraft": "${minecraft_version}"
+  }
+}

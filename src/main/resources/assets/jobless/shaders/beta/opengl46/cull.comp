@@ -1,0 +1,56 @@
+#version 460 core
+layout(local_size_x = 64) in;
+
+struct Chunk {
+    float x, y, z, p1;
+    uint count, base, p2, p3;
+};
+struct Command {
+    uint count, instanceCount, first, baseInstance;
+};
+
+layout(std430, binding = 0) readonly buffer In {
+    Chunk chunks[];
+};
+layout(std430, binding = 1) writeonly buffer OutCmd {
+    Command commands[];
+};
+layout(std430, binding = 2) writeonly buffer OutPos {
+    vec4 positions[];
+};
+layout(binding = 3) uniform atomic_uint counter;
+
+uniform mat4 mvp;
+uniform uint total;
+
+void main() {
+    uint id = gl_GlobalInvocationID.x;
+    if (id >= total) return;
+
+    Chunk c = chunks[id];
+    if (c.count == 0) return;
+
+    vec3 min = vec3(c.x, c.y, c.z);
+    vec3 max = min + 16.0;
+
+    mat4 t = transpose(mvp);
+    vec4 p[6] = {
+    t[3]+t[0],
+    t[3]-t[0],
+    t[3]+t[1],
+    t[3]-t[1],
+    t[3]+t[2], t[3]-t[2]
+    };
+
+    for (int i = 0; i < 6; i++) {
+        vec3 v = vec3(p[i].x > 0 ? max.x : min.x, p[i].y > 0 ? max.y : min.y, p[i].z > 0 ? max.z : min.z);
+        if (dot(p[i].xyz, v) + p[i].w < 0) {
+            return;
+        }
+    }
+
+    uint idx = atomicCounterIncrement(counter);
+    commands[idx] = Command(4, c.count, 0, c.base);
+    positions[idx] = vec4(c.x, c.y, c.z, 0);
+
+}
