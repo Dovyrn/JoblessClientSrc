@@ -28,7 +28,6 @@ public class ModuleManager implements Searchable {
         addModule(new SpotifyHud());
         addModule(new Search());
         addModule(new Crosshair());
-        addModule(new Wander());
     }
 
     public void addModule(BaseModule module){
